@@ -532,11 +532,8 @@ def rule_scores(X: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     user = X[:, ix['process_user_writable']]
     port_rar = X[:, ix['port_rarity']]
     src_fan = X[:, ix['ext_src_fanout_log']]
-    src_new = X[:, ix['ext_src_new_ratio']]
     dst_fan = X[:, ix['ext_dst_host_fanout_log']]
     proc_hosts = X[:, ix['ext_proc_host_fanout_log']]
-    name_len = X[:, ix['process_name_len']]
-    host_proc_ratio = X[:, ix['ext_host_proc_ext_ratio']]
 
     # Pivot: a usually-local process on this host starts talking to a new external dst
     pivot = ext_nov * (1.0 - np.clip(proc_ratio, 0, 1)) * np.log1p(np.exp(proc_ct))
@@ -748,7 +745,6 @@ class HighLevelDetector:
             'trained_at': self.trained_at,
             'training_manifest': self.training_manifest,
             'features': FEATURES,
-            'feature_version': FEATURE_VERSION,
             '_rule_norm': self._rule_norm,
         }
         joblib.dump(bundle, path)

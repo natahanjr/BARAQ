@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -1404,6 +1404,7 @@ def revoke_agent_key_endpoint(
     db: Session = Depends(get_db),
     _admin=Depends(require_admin),
 ):
+    from backend.audit import log_action
     from backend.config import revoke_agent_key
 
     revoke_agent_key(body.key)
